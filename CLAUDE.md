@@ -15,7 +15,7 @@ The design follows Andrej Karpathy's [LLM wiki gist](https://gist.github.com/kar
 <!-- Replace this paragraph. One or two sentences: what knowledge does this wiki hold, and who reads it? -->
 <!-- Example: "Capture the *why* behind decisions made while developing ../my-app, so the team and future agents never re-litigate them." -->
 
-- The star categories are `<CATEGORY-1>/` and `<CATEGORY-2>/`. Grow those first.
+- The star categories are `<category-1>/` and `<category-2>/` (lowercase folder names under `wiki/`). Grow those first.
 - Do not bulk-import documents that nobody asked for. Add raw sources when they answer a real question.
 
 ---
@@ -54,7 +54,7 @@ Information flows **raw → (ingest / capture) → wiki → (query) → answer**
 | Path | Role | Policy |
 |---|---|---|
 | `raw/docs/` | Documents, exports, PDFs, CSVs | Append only |
-| `raw/code/<repo>/` | Source code as a git submodule | Bump the pointer; never edit |
+| `raw/code/<repo>/` | Source code as a git submodule (created when you first cite code: `git submodule add <url> raw/code/<repo>`) | Bump the pointer; never edit |
 | `raw/conversations/<topic>.md` | Excerpts of decisive conversations | Volatile by default; pin only the lines that mattered |
 
 ---

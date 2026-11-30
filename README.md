@@ -74,7 +74,7 @@ Two things learned from running the kit against a codebase that is not ours (ver
 
 ```bash
 git clone https://github.com/vellumlabs/llm-wiki-kit my-wiki && cd my-wiki && rm -rf .git plugin .claude-plugin && git init
-grep -rn "<PROJECT NAME>\|<CATEGORY-1>\|<CATEGORY-2>\|<LANGUAGE>" . --include=*.md   # fill these in
+grep -rn "<PROJECT NAME>\|<category-1>\|<category-2>\|<LANGUAGE>" . --include=*.md   # fill these in
 claude
 ```
 
