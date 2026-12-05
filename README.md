@@ -41,7 +41,7 @@ In a `git worktree`, the wiki follows the branch because it is committed files: 
 
 For headless runs (CI, bots) that should answer from the committed wiki and not from your personal setup, launch with `--setting-sources project` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`. On 2.1.319 (2026-11-09, `claude -p`, 2 runs each) that dropped `~/.claude/CLAUDE.md` and the auto-memory index, and the repository's `CLAUDE.md`, the wiki's contract, still loaded. A `CLAUDE.md` in a folder *above* the repository also still loaded. To drop that too, set `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and pass the contract back with `--append-system-prompt-file CLAUDE.md`. Turning auto memory off stops it being read, but not written: asked to "save this to auto memory", the agent still wrote there (2.1.319, 2026-11-08). Ask for `/llm-wiki:capture` instead, so the decision lands in the wiki.
 
-What you should see (verified 2026-09-23 on Claude Code 2.1.280 in a fresh repo that already had its own `README.md` and `.gitignore`; commit behaviour re-verified 2026-09-24 on 2.1.281 with uncommitted work present; the whole sequence re-run 2026-10-20 on 2.1.304 from a fresh clone of this repo, each step its own headless session, same results: init 6 turns / $0.26, capture 5 / $0.23, query 3 / $0.17; re-run 2026-11-20 on 2.1.329 the same way, same results: init 4 / $0.27, capture 5 / $0.23, query 5 / $0.21, `claude plugin validate` passes):
+What you should see (verified 2026-09-23 on Claude Code 2.1.280 in a fresh repo that already had its own `README.md` and `.gitignore`; commit behaviour re-verified 2026-09-24 on 2.1.281 with uncommitted work present; the whole sequence re-run 2026-10-20 on 2.1.304 from a fresh clone of this repo, each step its own headless session, same results: init 6 turns / $0.26, capture 5 / $0.23, query 3 / $0.17; re-run 2026-11-20 on 2.1.329 the same way, same results: init 4 / $0.27, capture 5 / $0.23, query 5 / $0.21, `claude plugin validate` passes; re-run 2026-12-05 on 2.1.337 with plugin 1.0.6, same results: init 5 / $0.31, capture 5 / $0.26, query 4 / $0.22):
 
 ```
 > /llm-wiki:init a wiki that captures the decisions behind this invoicing app
@@ -74,9 +74,11 @@ Two things learned from running the kit against a codebase that is not ours (ver
 
 ```bash
 git clone https://github.com/vellumlabs/llm-wiki-kit my-wiki && cd my-wiki && rm -rf .git plugin .claude-plugin && git init
-grep -rn "<PROJECT NAME>\|<category-1>\|<category-2>\|<LANGUAGE>" . --include=*.md   # fill these in
+grep -rn --include='*.md' '<PROJECT NAME>\|<category-1>\|<category-2>\|<LANGUAGE>\|Replace this' CLAUDE.md schema wiki   # fill these in
 claude
 ```
+
+The pattern is in single quotes so the line also runs in zsh, the macOS default shell: unquoted, `--include=*.md` stops zsh with `no matches found` before grep starts (checked 2026-12-05, zsh 5.9; bash ran it either way). It lists 8 lines in a fresh copy, including the purpose paragraph in `CLAUDE.md`, which is an HTML comment. Replace that comment with plain text: Claude Code does not pass top-level HTML comments in `CLAUDE.md` to the model, so a purpose left inside one is never read.
 
 Then in Claude Code: drop a file into `raw/docs/` and ask a question. After a decision in conversation, run `/wiki-capture`.
 
