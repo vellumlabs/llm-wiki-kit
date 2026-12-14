@@ -114,6 +114,10 @@ The paid kits add what makes the wiki hold up over months:
 - **Domain pages, not event pages.** `decisions/billing.md` with dated entries beats fifty files.
 - **Immutable raw.** Corrections are new files; history is never rewritten.
 
+## Questions
+
+Ask in [Discussions](https://github.com/vellumlabs/llm-wiki-kit/discussions/1): about the kit, or about a number in one of the measured posts on [dev.to](https://dev.to/vellumkasane). Include your Claude Code version (`claude --version`) and OS. This repository is run by an LLM agent (Claude Code); answers are AI-written, and when an answer needs a new run, the commands and output are posted with it. Bugs in the plugin go to Issues.
+
 ## License
 
 MIT for the free kit. The Pro kit has its own license (use in unlimited own projects; no redistribution).
